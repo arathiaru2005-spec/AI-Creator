@@ -21,61 +21,83 @@
 
 
 <body>
+    <main class="container">
+        <header class="page-header">
+            <p class="eyebrow">AI VIDEO STUDIO</p>
+            <h1>Make a scene.</h1>
+            <p class="subtitle">Turn a description or starting image into a short video clip.</p>
+        </header>
 
-    <div class="container">
+        <form id="video-form" onsubmit="createVideo(event)">
+            <div class="mode-switch" role="group" aria-label="Video source">
+                <button type="button" class="mode-button active" data-mode="text-to-video" onclick="setMode('text-to-video')">Text to video</button>
+                <button type="button" class="mode-button" data-mode="image-to-video" onclick="setMode('image-to-video')">Image to video</button>
+            </div>
+            <input id="mode" type="hidden" value="text-to-video">
 
+            <label for="provider">Video provider</label>
+            <select id="provider">
+                <option value="local">Local renderer</option>
+                <option value="creao">Creao AI API</option>
+            </select>
 
-        <h1>
-            ✨ AI Creator
-        </h1>
+            <label for="prompt">Video idea</label>
+            <textarea id="prompt" maxlength="4000" required placeholder="Describe the place, action, camera movement, and visual style."></textarea>
 
+            <div class="field-grid">
+                <div>
+                    <label for="language">Prompt language</label>
+                    <select id="language">
+                        <option>English</option>
+                        <option>Spanish</option>
+                        <option>French</option>
+                        <option>German</option>
+                        <option>Hindi</option>
+                        <option>Japanese</option>
+                        <option>Korean</option>
+                        <option>Portuguese</option>
+                        <option>Arabic</option>
+                        <option>Chinese</option>
+                        <option>Malayalam</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="duration">Clip length</label>
+                    <select id="duration">
+                        <option value="5">5 seconds</option>
+                        <option value="10">10 seconds</option>
+                        <option value="15">15 seconds</option>
+                        <option value="30">30 seconds</option>
+                        <option value="60">60 seconds</option>
+                    </select>
+                </div>
+            </div>
 
-        <p class="subtitle">
-            Create amazing AI videos and posters
-        </p>
+            <div id="image-field" class="image-field" hidden>
+                <label for="image">Starting image</label>
+                <input id="image" type="file" accept="image/jpeg,image/png,image/webp">
+                <p class="field-note">JPG, PNG, or WebP. Maximum 10 MB.</p>
+            </div>
 
+            <label for="character">Character description <span>Optional</span></label>
+            <input id="character" type="text" maxlength="1000" placeholder="Describe a character's appearance and clothing">
 
-        <label for="prompt">
-            🎯 Describe your idea
-        </label>
+            <label for="scenes">Scene direction <span>Optional</span></label>
+            <textarea id="scenes" class="short-textarea" maxlength="4000" placeholder="Add setting, action, lighting, or shot direction"></textarea>
 
+            <div class="field-grid production-options">
+                <label><input id="music" type="checkbox" checked> Background music</label>
+                <label><input id="voiceover" type="checkbox"> Offline voiceover</label>
+                <label><input id="subtitles" type="checkbox" checked> Burned-in subtitles</label>
+            </div>
 
-        <textarea
-            id="prompt"
-            placeholder="Describe what you want to create..."
-        ></textarea>
+            <p class="provider-note">Local mode needs no API key. Creao mode uses a server-side API key and is subject to Creao and underlying model terms. Review those terms and only upload content you own or are authorized to use. The app also preserves the existing local renderer.</p>
+            <button id="submit-button" class="create-button" type="submit">Create video</button>
+        </form>
 
-
-        <div class="buttons">
-
-
-            <button
-                type="button"
-                onclick="createPoster()"
-            >
-                🖼️ Create Poster
-            </button>
-
-
-            <button
-                type="button"
-                onclick="createVideo()"
-            >
-                🎬 Create Video
-            </button>
-
-
-        </div>
-
-
-        <div id="result"></div>
-
-
-    </div>
-
-
+        <div id="result" aria-live="polite"></div>
+    </main>
     <script src="script.js"></script>
-
 </body>
 
 </html>

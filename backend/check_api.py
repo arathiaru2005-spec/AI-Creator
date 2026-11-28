@@ -1,16 +1,9 @@
-from gradio_client import Client
+import cv2
+import numpy as np
+from PIL import Image
 
-SPACE = "Pepe104/MiniMax-H3-Turbo-LoRA-UNCENSORED"
 
-client = Client(SPACE)
-
-print("Testing video generation...")
-
-result = client.predict(
-    prompt="A cinematic shot of a mysterious woman walking through a dark forest at night, realistic lighting, thriller atmosphere",
-    api_name="/generate"
-)
-
-print("\n========== RESULT ==========")
-print(result)
-print("============================")
+print("Local renderer dependencies:")
+print(f"  OpenCV {cv2.__version__}")
+print(f"  NumPy {np.__version__}")
+print(f"  Pillow {Image.__version__}")

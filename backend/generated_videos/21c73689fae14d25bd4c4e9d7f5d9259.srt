@@ -1,0 +1,24 @@
+1
+00:00:00,000 --> 00:00:00,833
+Prompt language: English
+
+2
+00:00:00,833 --> 00:00:01,666
+Create a 5-second cinematic horror video
+
+3
+00:00:01,666 --> 00:00:02,500
+A 20-year-old Indian woman wearing a traditional kurti stands inside a dark bedroom at night, looking through a window
+
+4
+00:00:02,500 --> 00:00:03,333
+Outside, under pale moonlight, she sees a mysterious shadow of a girl
+
+5
+00:00:03,333 --> 00:00:04,166
+The shadow slowly moves toward the window
+
+6
+00:00:04,166 --> 00:00:05,000
+The woman becomes frightened and whispers, "Anu
+
